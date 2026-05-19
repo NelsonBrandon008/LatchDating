@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latch — Connect with Intention</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --gold: #c9a96e;
+      --gold-bright: #e8cc96;
+      --gold-soft: #a07840;
+      --bg: #0a0805;
+      --bg2: #100e0a;
+      --surface: #161209;
+      --border: rgba(201,169,110,0.15);
+      --border-bright: rgba(201,169,110,0.35);
+    }
+    body {
+      background: #0a0805;
+      color: var(--gold-bright);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+    
+    
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:500;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 48px;
+      backdrop-filter:blur(20px);
+      background:rgba(10,8,5,0.9);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-brand { display:flex; align-items:center; gap:10px; }
+    .nav-brand img { height:38px; width:38px; border-radius:10px; }
+    .nav-brand-name { font-family:'Playfair Display',serif; font-size:22px; color:var(--gold-bright); letter-spacing:0.05em; }
+    .nav-links { display:flex; align-items:center; gap:40px; }
+    .nav-link { font-size:12px; font-weight:300; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-soft); text-decoration:none; transition:color 0.3s; }
+    .nav-link:hover { color:var(--gold-bright); }
+    .nav-btn { font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--bg); background:var(--gold); border:none; padding:12px 28px; cursor:pointer; text-decoration:none; transition:background 0.3s, transform 0.2s; display:inline-block; }
+    .nav-btn:hover { background:var(--gold-bright); transform:translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; display:flex; flex-direction:column;
+      justify-content:center; padding:120px 80px 80px; position:relative; overflow:hidden;
+      background:#0a0805;
+    }
+    .blob { position:absolute; border-radius:50%; filter:blur(120px); pointer-events:none; }
+    .blob-1 { width:500px; height:500px; background:radial-gradient(circle, rgba(201,169,110,0.08), transparent 70%); top:-100px; right:0; animation:drift1 8s ease-in-out infinite alternate; }
+    .blob-2 { width:350px; height:350px; background:radial-gradient(circle, rgba(201,169,110,0.05), transparent 70%); bottom:0; left:100px; animation:drift2 10s ease-in-out infinite alternate; }
+    @keyframes drift1 { from { transform:translate(0,0); } to { transform:translate(-40px,60px); } }
+    @keyframes drift2 { from { transform:translate(0,0); } to { transform:translate(30px,-40px); } }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border-bright); padding:8px 16px; margin-bottom:40px; opacity:0; animation:fadeUp 0.7s ease forwards 0.2s; background:rgba(10,8,5,0.6); }
+    .badge-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.4);} }
+    .badge-text { font-size:10px; font-weight:400; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); }
+    .hero-h1 { font-family:'Playfair Display',serif; font-size:clamp(44px,5vw,78px); font-weight:700; line-height:1.05; color:var(--gold-bright); margin-bottom:24px; opacity:0; animation:fadeUp 0.9s ease forwards 0.4s; }
+    .hero-h1 em { font-style:italic; font-weight:400; color:var(--gold); }
+    .hero-p { font-size:15px; font-weight:300; line-height:1.85; color:rgba(232,204,150,0.85); max-width:420px; margin-bottom:48px; opacity:0; animation:fadeUp 0.9s ease forwards 0.6s; }
+    .hero-actions { display:flex; gap:16px; align-items:center; opacity:0; animation:fadeUp 0.9s ease forwards 0.8s; }
+    .btn-primary { background:var(--gold); color:var(--bg); border:none; padding:16px 36px; font-family:'Outfit',sans-serif; font-size:12px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:background 0.3s, transform 0.2s; display:inline-block; }
+    .btn-primary:hover { background:var(--gold-bright); transform:translateY(-2px); }
+    .btn-ghost { color:var(--gold-soft); border:1px solid var(--border-bright); padding:15px 32px; font-family:'Outfit',sans-serif; font-size:12px; font-weight:300; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:color 0.3s, border-color 0.3s; display:inline-block; }
+    .btn-ghost:hover { color:var(--gold-bright); border-color:var(--gold); }
+
+    /* PHONE MOCKUP */
+    .hero-right { position:relative; z-index:2; display:flex; justify-content:center; align-items:center; opacity:0; animation:fadeUp 1s ease forwards 0.5s; }
+    .phone-wrap { position:relative; width:260px; }
+    .phone-glow { position:absolute; width:300px; height:300px; background:radial-gradient(circle, rgba(201,169,110,0.12), transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); filter:blur(60px); z-index:-1; }
+    .phone-shell { width:260px; height:540px; background:#0f0d09; border-radius:38px; border:1px solid var(--border-bright); box-shadow:0 0 0 1px rgba(201,169,110,0.08), 0 40px 120px rgba(0,0,0,0.8), inset 0 1px 0 rgba(201,169,110,0.15); overflow:hidden; display:flex; flex-direction:column; }
+    .phone-notch { width:90px; height:22px; background:var(--bg); border-radius:0 0 16px 16px; margin:0 auto; flex-shrink:0; }
+    .phone-screen { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+    .phone-header-bar { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid rgba(201,169,110,0.1); }
+    .phone-avatar { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, var(--gold-soft), var(--gold)); display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+    .phone-name { font-size:12px; font-weight:500; color:var(--gold-bright); }
+    .phone-status { font-size:9px; color:var(--gold-soft); }
+
+    /* GAME TABS */
+    .game-tabs { display:flex; gap:6px; padding:8px 10px; overflow-x:auto; border-bottom:1px solid rgba(201,169,110,0.1); scrollbar-width:none; }
+    .game-tabs::-webkit-scrollbar { display:none; }
+    .game-tab { display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 10px; border-radius:10px; background:rgba(201,169,110,0.08); border:1px solid rgba(201,169,110,0.15); flex-shrink:0; cursor:pointer; transition:background 0.2s; }
+    .game-tab:hover { background:rgba(201,169,110,0.15); }
+    .game-tab-icon { font-size:14px; }
+    .game-tab-name { font-size:8px; color:var(--gold-soft); white-space:nowrap; }
+
+    /* CHAT */
+    .chat-messages { flex:1; padding:10px; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+    .chat-match { background:rgba(201,169,110,0.15); border:1px solid rgba(201,169,110,0.2); border-radius:16px; padding:8px 12px; text-align:center; font-size:9px; color:var(--gold-bright); align-self:center; }
+    .chat-bubble { background:#c9a96e; border-radius:14px 14px 4px 14px; padding:8px 12px; align-self:flex-end; max-width:85%; }
+    .chat-bubble-text { font-size:9px; color:#0a0805; font-weight:500; margin-bottom:5px; }
+    .chat-game-btn { background:#1a1510; border-radius:20px; padding:5px 10px; font-size:8px; color:var(--gold-bright); display:inline-flex; align-items:center; gap:4px; }
+    .phone-input { display:flex; align-items:center; gap:6px; padding:8px 10px; border-top:1px solid rgba(201,169,110,0.1); }
+    .phone-input-field { flex:1; background:rgba(201,169,110,0.06); border:1px solid rgba(201,169,110,0.1); border-radius:20px; padding:6px 12px; font-size:9px; color:var(--gold-soft); }
+    .phone-send { width:26px; height:26px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-size:10px; flex-shrink:0; }
+
+    /* MARQUEE */
+    .marquee-wrap { border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; padding:18px 0; background:var(--bg2); }
+    .marquee-track { display:flex; gap:64px; animation:marquee 22s linear infinite; width:max-content; }
+    @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    .marquee-item { display:flex; align-items:center; gap:16px; white-space:nowrap; font-size:11px; font-weight:400; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold-soft); }
+    .marquee-item span { color:var(--gold); font-size:8px; }
+
+    /* FEATURES */
+    .features { padding:120px 80px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .feat { background:var(--bg); padding:48px 36px; transition:background 0.4s; position:relative; overflow:hidden; }
+    .feat::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); opacity:0; transition:opacity 0.4s; }
+    .feat:hover { background:var(--surface); }
+    .feat:hover::before { opacity:1; }
+    .feat-num { font-family:'Playfair Display',serif; font-size:48px; font-weight:400; color:rgba(201,169,110,0.25); line-height:1; margin-bottom:24px; }
+    .feat-icon { font-size:22px; margin-bottom:16px; display:block; }
+    .feat-title { font-size:11px; font-weight:500; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .feat-desc { font-size:13px; font-weight:300; line-height:1.8; color:rgba(232,204,150,0.6); }
+
+    /* GAMES SECTION */
+    .games-section {
+      padding:140px 80px;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:100px; align-items:center;
+      border-top:1px solid var(--border);
+      background:var(--bg);
+    }
+    .games-left { position:relative; z-index:2; }
+    .section-tag { font-size:10px; font-weight:400; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+    .section-h2 { font-family:'Playfair Display',serif; font-size:clamp(32px,4vw,56px); font-weight:400; line-height:1.15; color:var(--gold-bright); margin-bottom:24px; }
+    .section-h2 em { font-style:italic; color:var(--gold); }
+    .games-desc { font-size:15px; font-weight:300; line-height:1.85; color:rgba(232,204,150,0.6); margin-bottom:48px; }
+    .games-list { display:flex; flex-direction:column; gap:16px; }
+    .game-row { display:flex; align-items:center; gap:16px; padding:16px 20px; border:1px solid var(--border); transition:border-color 0.3s, background 0.3s; }
+    .game-row:hover { border-color:var(--gold-soft); background:rgba(201,169,110,0.04); }
+    .game-emoji { font-size:22px; width:44px; text-align:center; }
+    .game-info h4 { font-size:13px; font-weight:500; letter-spacing:0.05em; color:var(--gold-bright); margin-bottom:4px; }
+    .game-info p { font-size:12px; font-weight:300; color:rgba(232,204,150,0.5); }
+
+    /* GAMES RIGHT — big phone with game ui */
+    .games-right { display:flex; justify-content:center; position:relative; }
+    .big-phone { width:300px; height:600px; background:#0f0d09; border-radius:42px; border:1px solid var(--border-bright); box-shadow:0 0 0 1px rgba(201,169,110,0.06), 0 60px 140px rgba(0,0,0,0.9), inset 0 1px 0 rgba(201,169,110,0.12); overflow:hidden; display:flex; flex-direction:column; position:relative; }
+    .big-phone-notch { width:90px; height:22px; background:var(--bg); border-radius:0 0 16px 16px; margin:0 auto; flex-shrink:0; }
+    .big-phone-header { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid rgba(201,169,110,0.1); }
+    .big-phone-avatar { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--gold-soft),var(--gold)); display:flex; align-items:center; justify-content:center; font-size:14px; }
+    .big-phone-name { font-size:13px; font-weight:500; color:var(--gold-bright); }
+    .big-phone-sub { font-size:9px; color:var(--gold-soft); }
+    .big-game-tabs { display:flex; gap:8px; padding:10px 12px; overflow-x:auto; border-bottom:1px solid rgba(201,169,110,0.1); scrollbar-width:none; }
+    .big-game-tabs::-webkit-scrollbar { display:none; }
+    .bgt { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 12px; border-radius:12px; background:rgba(201,169,110,0.08); border:1px solid rgba(201,169,110,0.15); flex-shrink:0; }
+    .bgt.active { background:rgba(201,169,110,0.18); border-color:var(--gold-soft); }
+    .bgt-icon { font-size:18px; }
+    .bgt-name { font-size:9px; color:var(--gold-soft); white-space:nowrap; }
+    .big-chat { flex:1; padding:12px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+    .bc-match { background:rgba(201,169,110,0.12); border:1px solid rgba(201,169,110,0.2); border-radius:20px; padding:8px 14px; text-align:center; font-size:10px; color:var(--gold-bright); align-self:center; }
+    .bc-bubble { background:#c9a96e; border-radius:16px 16px 4px 16px; padding:10px 14px; align-self:flex-end; max-width:88%; }
+    .bc-text { font-size:10px; color:#0a0805; font-weight:500; margin-bottom:6px; }
+    .bc-btn { background:#1a1510; border-radius:20px; padding:6px 12px; font-size:9px; color:var(--gold-bright); display:inline-flex; align-items:center; gap:4px; }
+    .big-input-bar { display:flex; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid rgba(201,169,110,0.1); }
+    .big-input-field { flex:1; background:rgba(201,169,110,0.06); border:1px solid rgba(201,169,110,0.12); border-radius:22px; padding:8px 14px; font-size:10px; color:var(--gold-soft); }
+    .big-send { width:30px; height:30px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+    .games-glow { position:absolute; left:-80px; top:50%; transform:translateY(-50%); width:300px; height:600px; background:radial-gradient(ellipse, rgba(201,169,110,0.08), transparent 70%); filter:blur(40px); pointer-events:none; z-index:-1; }
+
+    /* STATEMENT */
+    .statement { padding:140px 80px; text-align:center; position:relative; overflow:hidden; background:var(--bg); }
+    .statement-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%, rgba(201,169,110,0.04) 0%, transparent 70%); pointer-events:none; }
+    .statement-line { width:1px; height:80px; background:linear-gradient(to bottom, transparent, var(--gold), transparent); margin:0 auto 60px; }
+    .statement h2 { font-family:'Playfair Display',serif; font-size:clamp(36px,5vw,72px); font-weight:400; line-height:1.2; color:var(--gold-bright); max-width:800px; margin:0 auto 24px; }
+    .statement h2 em { font-style:italic; color:var(--gold); }
+    .statement p { font-size:15px; font-weight:300; color:rgba(232,204,150,0.55); max-width:480px; margin:0 auto; line-height:1.9; }
+
+    /* HOW */
+    .how { padding:120px 80px; border-top:1px solid var(--border); background:var(--bg); }
+    .how-header { margin-bottom:80px; }
+    .how-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+    .how-step { position:relative; padding-top:32px; border-top:1px solid var(--border); }
+    .how-step::before { content:''; position:absolute; top:-1px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.6s ease; }
+    .how-step:hover::before { width:100%; }
+    .step-n { font-family:'Playfair Display',serif; font-size:56px; font-weight:700; color:rgba(201,169,110,0.25); line-height:1; margin-bottom:20px; }
+    .step-title { font-size:11px; font-weight:500; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+    .step-desc { font-size:14px; font-weight:300; line-height:1.85; color:rgba(232,204,150,0.6); }
+
+    /* COMING SOON */
+    .coming { padding:120px 80px; border-top:1px solid var(--border); background:var(--bg); }
+    .coming-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:60px; }
+    .coming-item { border:1px solid var(--border); padding:24px 20px; display:flex; align-items:center; gap:12px; transition:border-color 0.3s, background 0.3s; background:var(--bg); }
+    .coming-item:hover { border-color:var(--gold-soft); background:rgba(201,169,110,0.04); }
+    .c-dot { width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+    .c-label { font-size:13px; font-weight:300; letter-spacing:0.06em; color:rgba(232,204,150,0.7); }
+
+    /* RSVP */
+    #rsvp { padding:140px 80px; border-top:1px solid var(--border); position:relative; overflow:hidden; background:var(--bg); }
+    .rsvp-bg { position:absolute; bottom:-200px; left:50%; transform:translateX(-50%); width:800px; height:800px; background:radial-gradient(circle, rgba(201,169,110,0.06), transparent 65%); filter:blur(40px); pointer-events:none; }
+    .rsvp-inner { max-width:640px; margin:0 auto; position:relative; z-index:1; text-align:center; }
+    .rsvp-inner .section-h2 { margin-bottom:20px; font-size:clamp(36px,4vw,60px); }
+    .rsvp-inner p { font-size:14px; font-weight:300; color:rgba(232,204,150,0.55); line-height:1.9; margin-bottom:56px; }
+    .form-wrap { display:flex; flex-direction:column; gap:14px; text-align:left; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .f-input, .f-select { width:100%; background:rgba(10,8,5,0.95); border:1px solid var(--border-bright); color:var(--gold-bright); font-family:'Outfit',sans-serif; font-size:13px; font-weight:300; letter-spacing:0.06em; padding:18px 22px; outline:none; transition:border-color 0.3s, background 0.3s; }
+    .f-input::placeholder { color:rgba(201,169,110,0.35); }
+    .f-input:focus { border-color:var(--gold); background:rgba(201,169,110,0.04); }
+    .f-select { cursor:pointer; appearance:none; color:rgba(201,169,110,0.4); background:rgba(10,8,5,0.95); }
+    .f-select:focus { border-color:var(--gold); color:var(--gold-bright); background:rgba(201,169,110,0.04); }
+    .f-select option { background:#0a0805; color:var(--gold-bright); }
+    .submit-btn { width:100%; background:var(--gold); color:var(--bg); border:none; font-family:'Outfit',sans-serif; font-size:12px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; padding:22px; cursor:pointer; transition:background 0.3s, transform 0.2s; margin-top:6px; }
+    .submit-btn:hover { background:var(--gold-bright); transform:translateY(-2px); }
+    .form-note { text-align:center; font-size:10px; font-weight:300; letter-spacing:0.15em; text-transform:uppercase; color:rgba(201,169,110,0.3); margin-top:16px; }
+    .success-state { display:none; flex-direction:column; align-items:center; gap:24px; padding:64px 40px; border:1px solid var(--border-bright); text-align:center; background:var(--bg); }
+    .success-icon { width:64px; height:64px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--gold); }
+    .success-title { font-family:'Playfair Display',serif; font-size:36px; font-weight:400; color:var(--gold-bright); }
+    .success-msg { font-size:14px; font-weight:300; color:rgba(232,204,150,0.55); line-height:1.9; }
+
+    /* FOOTER */
+    footer { border-top:1px solid var(--border); padding:48px 80px; display:flex; align-items:center; justify-content:space-between; background:var(--bg); }
+    .foot-brand { display:flex; align-items:center; gap:10px; }
+    .foot-brand img { height:30px; width:30px; border-radius:7px; }
+    .foot-brand-name { font-family:'Playfair Display',serif; font-size:18px; color:var(--gold-soft); }
+    .foot-center { font-family:'Playfair Display',serif; font-style:italic; font-size:14px; color:rgba(201,169,110,0.35); }
+    .foot-right { font-size:11px; font-weight:300; letter-spacing:0.15em; color:rgba(201,169,110,0.3); text-decoration:none; transition:color 0.3s; }
+    .foot-right:hover { color:var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+    .reveal { opacity:0; transform:translateY(32px); transition:opacity 0.9s ease, transform 0.9s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .reveal-delay-1 { transition-delay:0.1s; }
+    .reveal-delay-2 { transition-delay:0.2s; }
+    .reveal-delay-3 { transition-delay:0.3s; }
+
+    /* RESPONSIVE */
+    @media (max-width:1024px) {
+      .hero { grid-template-columns:1fr; gap:60px; padding:120px 40px 80px; }
+      .hero-right { order:-1; }
+      .features { grid-template-columns:1fr 1fr; padding:80px 40px; }
+      .games-section { grid-template-columns:1fr; gap:60px; padding:80px 40px; }
+      .how-steps { grid-template-columns:1fr; gap:40px; }
+      .coming-grid { grid-template-columns:repeat(2,1fr); }
+      .how, .coming { padding:80px 40px; }
+      #rsvp { padding:100px 40px; }
+      .statement { padding:100px 40px; }
+      footer { padding:40px; flex-direction:column; gap:20px; text-align:center; }
+      nav { padding:18px 24px; }
+      .nav-links { display:none; }
+    }
+    @media (max-width:600px) {
+      .features { grid-template-columns:1fr; padding:60px 24px; }
+      .coming-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .hero { padding:100px 24px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    
+    <span class="nav-brand-name">latch</span>
+  </div>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#games" class="nav-link">Games</a>
+    <a href="#how" class="nav-link">How It Works</a>
+    <a href="#rsvp" class="nav-link">Pre-Launch</a>
+  </div>
+  <a href="#rsvp" class="nav-btn">Get Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text">Pre-Launch — Reserve Your Spot</span>
+    </div>
+    <h1 class="hero-h1">The dating app that turns<br><em>competition into chemistry.</em></h1>
+    <p class="hero-p">Latch connects people who share the same vibe and intentions — then gives you actual ways to break the ice, including games you play together right in the chat.</p>
+    <div class="hero-actions">
+      <a href="#rsvp" class="btn-primary">Reserve Early Access</a>
+      <a href="#games" class="btn-ghost">See What's Different</a>
+    </div>
+  </div>
+  
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>✦</span> Match Memory <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> In-Chat Games <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Golden Like <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Vibe Matching <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Chess &amp; Checkers <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Wordle Together <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Blind Match Mode <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Tonight Mode <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Match Memory <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> In-Chat Games <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Golden Like <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Vibe Matching <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Chess &amp; Checkers <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Wordle Together <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Blind Match Mode <span>✦</span></div>
+    <div class="marquee-item"><span>✦</span> Tonight Mode <span>✦</span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="feat reveal">
+    <div class="feat-num">01</div>
+    <span class="feat-icon">⌖</span>
+    <div class="feat-title">Match Memory</div>
+    <p class="feat-desc">The exact photo or prompt you liked shows up when you match — every conversation starts with meaning, not "hey."</p>
+  </div>
+  <div class="feat reveal reveal-delay-1">
+    <div class="feat-num">02</div>
+    <span class="feat-icon">🎮</span>
+    <div class="feat-title">In-Chat Games</div>
+    <p class="feat-desc">Play Chess, Wordle, Tic-Tac-Toe, Two Truths &amp; a Lie and more together right inside your chat. The best icebreaker ever built.</p>
+  </div>
+  <div class="feat reveal reveal-delay-2">
+    <div class="feat-num">03</div>
+    <span class="feat-icon">✦</span>
+    <div class="feat-title">Golden Like</div>
+    <p class="feat-desc">Stand out with a Golden Like. They'll see you really noticed them — not just swiped past.</p>
+  </div>
+  <div class="feat reveal reveal-delay-3">
+    <div class="feat-num">04</div>
+    <span class="feat-icon">◇</span>
+    <div class="feat-title">Vibe Matching</div>
+    <p class="feat-desc">Choose your intention — long-term, casual, new friends — and match with people who actually want the same thing.</p>
+  </div>
+</section>
+
+<!-- GAMES SECTION -->
+<section class="games-section" id="games">
+  <div class="games-left reveal">
+    <p class="section-tag">What Makes Latch Different</p>
+    <h2 class="section-h2">Don't just text.<br><em>Play together.</em></h2>
+    <p class="games-desc">Forget the awkward "so what do you do" opener. Latch lets you challenge your match to a game right inside the chat — because nothing breaks the ice like beating someone at Wordle. Every game comes with a <em style="color:var(--gold);">wager</em>: the loser has to answer a personal question. The stakes make it real.</p>
+    <div class="games-list">
+      <div class="game-row">
+        <div class="game-emoji">♟️</div>
+        <div class="game-info"><h4>Chess &amp; Checkers</h4><p>Classic strategy games to show off your mind</p></div>
+      </div>
+      <div class="game-row">
+        <div class="game-emoji">🟩</div>
+        <div class="game-info"><h4>Wordle</h4><p>Compete head-to-head to guess the word first</p></div>
+      </div>
+      <div class="game-row">
+        <div class="game-emoji">🤥</div>
+        <div class="game-info"><h4>Two Truths &amp; a Lie</h4><p>Can you spot the lie? A fun way to actually learn about each other</p></div>
+      </div>
+      <div class="game-row">
+        <div class="game-emoji">❓</div>
+        <div class="game-info"><h4>20 Questions</h4><p>Learn how they think, one question at a time</p></div>
+      </div>
+      <div class="game-row">
+        <div class="game-emoji">📝</div>
+        <div class="game-info"><h4>Word Game &amp; More</h4><p>New games added regularly to keep things fresh</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="games-right reveal reveal-delay-1">
+    <div class="games-glow"></div>
+    <div class="big-phone">
+      <div class="big-phone-notch"></div>
+      <div class="big-phone-header">
+        <div class="big-phone-avatar">😊</div>
+        <div>
+          <div class="big-phone-name">Olivia</div>
+          <div class="big-phone-sub">Tap to view profile</div>
+        </div>
+      </div>
+      <div class="big-game-tabs">
+        <div class="bgt"><span class="bgt-icon">♟️</span><span class="bgt-name">Chess</span></div>
+        <div class="bgt active"><span class="bgt-icon">🔴</span><span class="bgt-name">Checkers</span></div>
+        <div class="bgt"><span class="bgt-icon">🤥</span><span class="bgt-name">2 Truths</span></div>
+        <div class="bgt"><span class="bgt-icon">📝</span><span class="bgt-name">Word Game</span></div>
+        <div class="bgt"><span class="bgt-icon">❓</span><span class="bgt-name">20 Q's</span></div>
+      </div>
+      <div class="big-chat">
+        <div class="bc-match">🎉 It's a Match! You liked them back</div>
+        <div class="bc-bubble">
+          <div class="bc-text">🎮 Let's play Tic-Tac-Toe!</div>
+          <div class="bc-btn">🎮 Rejoin Game</div>
+        </div>
+        <div class="bc-bubble">
+          <div class="bc-text">🎮 Let's play Word Game!</div>
+          <div class="bc-btn">🎮 Rejoin Game</div>
+        </div>
+        <div class="bc-bubble">
+          <div class="bc-text">🎮 Let's play Checkers!</div>
+          <div class="bc-btn">🎮 Rejoin Game</div>
+        </div>
+        <div class="bc-bubble">
+          <div class="bc-text">🎮 Let's play Two Truths &amp; a Lie!</div>
+          <div class="bc-btn">🎮 Rejoin Game</div>
+        </div>
+      </div>
+      <div class="big-input-bar">
+        <div class="big-input-field">Type a message...</div>
+        <div class="big-send">➤</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="statement-bg"></div>
+  <div class="statement-line reveal"></div>
+  <h2 class="reveal">Dating built around <em>who you actually are</em> — not just who you look like.</h2>
+  <p class="reveal reveal-delay-1">Most apps show you a face and a distance. Latch shows you a person — their vibe, their intentions, and then gives you something real to do together.</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-header">
+    <p class="section-tag reveal">How It Works</p>
+    <h2 class="section-h2 reveal">Three steps to <em>something real.</em></h2>
+  </div>
+  <div class="how-steps">
+    <div class="how-step reveal">
+      <div class="step-n">01</div>
+      <div class="step-title">Set Your Vibe</div>
+      <p class="step-desc">Choose what you're genuinely looking for right now. Long-term, spontaneous, friendship — no ambiguity, no games. Well, except the fun kind.</p>
+    </div>
+    <div class="how-step reveal reveal-delay-1">
+      <div class="step-n">02</div>
+      <div class="step-title">Match with Meaning</div>
+      <p class="step-desc">When you both like each other, Latch shows exactly what caught their attention — the prompt or photo that sparked the connection.</p>
+    </div>
+    <div class="how-step reveal reveal-delay-2">
+      <div class="step-n">03</div>
+      <div class="step-title">Play &amp; Connect</div>
+      <p class="step-desc">Challenge them to a game right in the chat. Every game has a wager — the loser has to answer a personal question. Real stakes, real conversations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMING SOON -->
+<section class="coming">
+  <p class="section-tag reveal">On The Horizon</p>
+  <h2 class="section-h2 reveal">More features <em>arriving soon.</em></h2>
+  <div class="coming-grid reveal">
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Screenshot Alerts</span></div>
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Profile Music</span></div>
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Mutual Type</span></div>
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Shared Feed</span></div>
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Voice Prompts</span></div>
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Live Mood</span></div>
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Blind Match Mode</span></div>
+    <div class="coming-item"><div class="c-dot"></div><span class="c-label">Tonight Mode</span></div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section id="rsvp">
+  <div class="rsvp-bg"></div>
+  <div class="rsvp-inner reveal">
+    <p class="section-tag">Pre-Launch RSVP</p>
+    <h2 class="section-h2">Be the first<br>to <em>connect.</em></h2>
+    <p>Early members get exclusive access, premium features unlocked, and the chance to shape Latch from day one. No spam — ever.</p>
+    <div class="form-wrap" id="rsvpForm">
+      <div class="form-row">
+        <input class="f-input" type="text" id="firstName" placeholder="First Name" />
+        <input class="f-input" type="text" id="lastName" placeholder="Last Name" />
+      </div>
+      <input class="f-input" type="email" id="email" placeholder="Email Address" />
+      <select class="f-select" id="vibe">
+        <option value="" disabled selected>What are you looking for?</option>
+        <option value="longterm">Long-term partner</option>
+        <option value="friends">New friends</option>
+        <option value="casual">Something casual</option>
+        <option value="serious">Serious daters</option>
+        <option value="unsure">Not sure yet</option>
+      </select>
+      <button class="submit-btn" onclick="submitRSVP()">Reserve My Spot →</button>
+      <p class="form-note">No spam · Unsubscribe anytime · Questions? <a href="mailto:latchdating@outlook.com" style="color:var(--gold-soft);text-decoration:none;">latchdating@outlook.com</a></p>
+    </div>
+    <div class="success-state" id="rsvpSuccess">
+      <div class="success-icon">✦</div>
+      <div class="success-title">You're on the list.</div>
+      <p class="success-msg">We'll reach out before launch day. Something real is on its way — and you'll be among the first to experience it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    
+    <span class="foot-brand-name">latch</span>
+  </div>
+  <p class="foot-center">Connect with intention.</p>
+  <a href="mailto:latchdating@outlook.com" class="foot-right" style="margin:0;">latchdating@outlook.com</a>
+  <a href="https://latchdating.base44.app" class="foot-right" target="_blank">latchdating.base44.app</a>
+</footer>
+
+<script>
+  
+  
+
+  function submitRSVP(){
+    const first=document.getElementById('firstName').value.trim();
+    const email=document.getElementById('email').value.trim();
+    if(!first||!email||!email.includes('@')){ alert('Please fill in your name and a valid email.'); return; }
+    document.getElementById('rsvpForm').style.display='none';
+    const s=document.getElementById('rsvpSuccess');
+    s.style.display='flex';
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // RSVP submit
+  function submitRSVP() {
+    const first = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!first || !email || !email.includes('@')) {
+      alert('Please fill in your name and a valid email.');
+      return;
+    }
+    document.getElementById('rsvpForm').style.display = 'none';
+    const s = document.getElementById('rsvpSuccess');
+    s.style.display = 'flex';
+  }
+
+</script>
+</body>
+</html>
